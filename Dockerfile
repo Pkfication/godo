@@ -35,7 +35,7 @@ WORKDIR /app
 COPY --from=builder /app/main .
 
 # Copy migration files
-COPY --from=builder /app/internal/db/migrations ./internal/db/migrations
+COPY --from=builder /app/database/migrations ./database/migrations
 
 # Change ownership to non-root user
 RUN chown -R appuser:appuser /app

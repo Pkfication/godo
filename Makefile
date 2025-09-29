@@ -18,6 +18,14 @@ help: ## Show this help message
 run: ## Run the application locally
 	go run cmd/server/main.go
 
+.PHONY: run-worker
+run-worker: ## Run the worker
+	go run cmd/worker/main.go
+
+.PHONY: run-migrate
+run-migrate: ## Run migrations
+	go run cmd/migrate/main.go -command=up
+
 .PHONY: build
 build: ## Build the application
 	go build -o $(BINARY_NAME) cmd/server/main.go
@@ -55,19 +63,19 @@ mod-download: ## Download go modules
 # Database commands
 .PHONY: migrate-up
 migrate-up: ## Run database migrations up
-	$(GOOSE) up
+	go run cmd/migrate/main.go -command=up
 
 .PHONY: migrate-down
 migrate-down: ## Run database migrations down
-	$(GOOSE) down
+	go run cmd/migrate/main.go -command=down
 
 .PHONY: migrate-status
 migrate-status: ## Show migration status
-	$(GOOSE) status
+	go run cmd/migrate/main.go -command=status
 
 .PHONY: migrate-create
 migrate-create: ## Create a new migration (usage: make migrate-create NAME=create_users_table)
-	$(GOOSE) create $(NAME) sql
+	go run cmd/migrate/main.go -command=create -name=$(NAME)
 
 # Docker commands
 .PHONY: docker-build

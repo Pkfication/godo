@@ -3,7 +3,6 @@ package config
 import (
 	"fmt"
 	"os"
-	"strconv"
 
 	"github.com/joho/godotenv"
 )
@@ -12,6 +11,7 @@ import (
 type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
+	Log      LogConfig
 }
 
 // ServerConfig holds server configuration
@@ -23,6 +23,11 @@ type ServerConfig struct {
 // DatabaseConfig holds database configuration
 type DatabaseConfig struct {
 	URL string
+}
+
+// LogConfig holds logging configuration
+type LogConfig struct {
+	Level string
 }
 
 // Load loads configuration from environment variables
@@ -39,7 +44,10 @@ func Load() (*Config, error) {
 			Host: getEnv("SERVER_HOST", "0.0.0.0"),
 		},
 		Database: DatabaseConfig{
-			URL: getEnv("DATABASE_URL", "postgres://postgres:password@localhost:5432/todo_db?sslmode=disable"),
+			URL: getEnv("DATABASE_URL", "postgres://pkfication@localhost:5432/todo_db?sslmode=disable"),
+		},
+		Log: LogConfig{
+			Level: getEnv("LOG_LEVEL", "info"),
 		},
 	}
 
@@ -55,16 +63,6 @@ func Load() (*Config, error) {
 func getEnv(key, fallback string) string {
 	if value := os.Getenv(key); value != "" {
 		return value
-	}
-	return fallback
-}
-
-// getEnvAsInt gets an environment variable as integer with a fallback value
-func getEnvAsInt(key string, fallback int) int {
-	if value := os.Getenv(key); value != "" {
-		if intValue, err := strconv.Atoi(value); err == nil {
-			return intValue
-		}
 	}
 	return fallback
 }

@@ -27,7 +27,7 @@ services:
     build: .
     container_name: todo-api
     environment:
-      DATABASE_URL: postgres://pkfication@localhost:5432/todo_db?sslmode=disable
+      DATABASE_URL: postgres://pkfication@postgres:5432/todo_db?sslmode=disable
       SERVER_PORT: 8080
       SERVER_HOST: 0.0.0.0
     ports:
